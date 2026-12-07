@@ -1,0 +1,82 @@
+{
+  "backbone": "MSHNet",
+  "training_sets": {
+    "IRSTD": 800,
+    "SIRSTV2": 512
+  },
+  "train_images": 1312,
+  "workers": 8,
+  "seed": 42,
+  "epochs": 500,
+  "train_batch_size": 16,
+  "drop_last": false,
+  "image_size": 256,
+  "input_channels": 3,
+  "main_optimizer": "Adagrad",
+  "main_lr": 0.05,
+  "main_scheduler": null,
+  "main_gradient_clip": null,
+  "pure_through": 100,
+  "auxiliary_start_epoch": 101,
+  "ramp_epochs": 11,
+  "head_initial_images": 256,
+  "head_second_images": 512,
+  "head_fit_steps": 200,
+  "head_class_samples": 128,
+  "auxiliary_seed_offset": 300,
+  "head_lr_initial": 0.001,
+  "head_lr_final": 1e-05,
+  "gate_lr": 0.0001,
+  "gate_gradient_clip": 1.0,
+  "gate_identity_regularizer": 0.01,
+  "gate_policy": "TYPEWISE_CENTERED_MEAN_ONE_RANGE_0_2",
+  "risk_floor": 0.05,
+  "scale_policy": "PER_BATCH_UNIT_GATE_COMMON_ADAGRAD_PRECONDITIONED_FULL_BACKBONE",
+  "scale_targets": {
+    "SSR": 0.05,
+    "TR2": 0.02,
+    "N": 0.02,
+    "LOC": 0.01
+  },
+  "scale_numerical_limit": 1000000.0,
+  "gradient_norm_floor": 1e-12,
+  "maximum_auxiliary_update_ratio": 0.1,
+  "guard_iterations": 4,
+  "feedback_every_batches": 4,
+  "feedback_batch_size": 4,
+  "feedback_hard_slots": 2,
+  "feedback_background_fraction": 0.001,
+  "feedback_background_min_pixels": 32,
+  "feedback_background_weight": 2.0,
+  "feedback_denominator_floor": 0.1,
+  "query_refresh_every_epochs": 20,
+  "preparation_batch_size": 16,
+  "augmentation": {
+    "crop_size": 256,
+    "resample": false,
+    "target_crop_probability": 0.75,
+    "geometric": "INDEPENDENT_HFLIP_VFLIP_TRANSPOSE_P0_5",
+    "photometric_probability": 0.5,
+    "contrast_range": [
+      0.9,
+      1.1
+    ],
+    "brightness_range": [
+      -0.03,
+      0.03
+    ],
+    "photometric_clipping": "ADAPT_GAIN_OFFSET_TO_OBSERVED_RANGE_NO_NEW_SATURATION",
+    "padding": "ZERO_AFTER_IMAGENET_NORMALIZATION",
+    "gaussian_blur_probability": 0.0,
+    "mask": "ORIGINAL_L_UINT8_DIV255_NO_BINARIZATION_OR_INTERPOLATION",
+    "apply_to": "ALL_TRAIN_FIT_PREPARATION_AND_QUERY_VIEWS",
+    "evaluation": "UNCHANGED_NATIVE_PAD16"
+  },
+  "risk_head_adam_foreach": false,
+  "save_weights_from_epoch": 1,
+  "sampling": {
+    "query": "published_feedback_seeds"
+  },
+  "training_manifest_sha256": "a2f8e63a413dfe9c52c011aa3476ab6bb7ca77644badb4c0c895e0810a3bb3f0",
+  "feedback_seeds_sha256": "66cfff417aaf4b663193e5c7bb4adf7f3be9fad2704b8eb4c680328050de3c1b"
+}

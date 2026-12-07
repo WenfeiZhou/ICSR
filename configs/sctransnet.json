@@ -1,0 +1,79 @@
+{
+  "seed": 42,
+  "width": 32,
+  "train_batch_size": 16,
+  "main_lr": 0.001,
+  "minimum_lr": 1e-05,
+  "warmup_epochs": 10,
+  "gate_lr": 0.0001,
+  "gate_gradient_clip": 1.0,
+  "gate_identity_regularizer": 0.01,
+  "main_gradient_clip": 5.0,
+  "feedback_every_batches": 4,
+  "feedback_batch_size": 4,
+  "head_fit_class_samples": 128,
+  "scale_targets": {
+    "SSR": 0.05,
+    "TR2": 0.02,
+    "N": 0.02,
+    "LOC": 0.01
+  },
+  "maximum_scale": 10.0,
+  "theta_quantile": 0.95,
+  "auxiliary_start_epoch": 321,
+  "risk_mass_gradient_target": 0.05,
+  "risk_mass_maximum_scale": 10.0,
+  "coordination_denominator_floor": 0.0001,
+  "backbone": "SCTransNet",
+  "epochs": 1000,
+  "head_init_epoch": 300,
+  "calibration_epoch": 320,
+  "irstd_only_after_epoch": 500,
+  "data": {
+    "seed": 42,
+    "crop_size": 256,
+    "target_crop_probability": 0.5,
+    "center_jitter": 64,
+    "gamma": [
+      0.9,
+      1.1
+    ],
+    "contrast": [
+      0.9,
+      1.1
+    ],
+    "brightness": [
+      -0.03,
+      0.03
+    ],
+    "noise_sigma_max": 0.01
+  },
+  "normalization": {
+    "IRSTD": {
+      "mean": 0.3425615238862878,
+      "std": 0.2302289965052391
+    },
+    "SIRSTV2": {
+      "mean": 0.3943158895339645,
+      "std": 0.2323088347824337
+    }
+  },
+  "head_cache_images": [
+    256,
+    512
+  ],
+  "head_fit_steps": 200,
+  "calibration_batches": 16,
+  "calibration_images": 800,
+  "workers": 8,
+  "threshold": 0.5,
+  "risk_mass_policy": "continuous_background_risk",
+  "full_virtual_policy": "full_model_virtual_adam",
+  "fullcourse_policy": "backbone_warmup_then_icsr",
+  "coordination_policy": "step_normalized_feedback",
+  "sampling": {
+    "hard_crop": "empty_crop",
+    "bank_view": "fixed_feedback",
+    "query": "two_hard_two_uniform"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "backbone": "L2SK-UNet",
+  "seed": 42,
+  "epochs": 400,
+  "image_size": 512,
+  "input_channels": 1,
+  "feature_channels": 16,
+  "descriptor_dimension": 68,
+  "coordinator_dimension": 72,
+  "train_batch_size": 8,
+  "main_optimizer": "Adam",
+  "main_lr": 0.0005,
+  "main_gradient_clip": 5.0,
+  "main_scheduler": {
+    "name": "WarmupCosine",
+    "warmup_epochs": 10,
+    "minimum_lr": 5e-06,
+    "step_at": "END_OF_EPOCH"
+  },
+  "head_init_epoch": 110,
+  "calibration_epoch": 119,
+  "auxiliary_start_epoch": 120,
+  "ramp_epochs": 11,
+  "auxiliary_seed_offset": 300,
+  "head_fit_steps": 200,
+  "head_fit_class_samples": 128,
+  "head_cache_images": {
+    "initial": 256,
+    "calibration": 512
+  },
+  "head_lr": 0.001,
+  "gate_lr": 0.0001,
+  "gate_gradient_clip": 1.0,
+  "gate_identity_regularizer": 0.01,
+  "scale_targets": {
+    "SSR": 0.05,
+    "TR2": 0.02,
+    "N": 0.02,
+    "LOC": 0.01
+  },
+  "scale_maximum": 10.0,
+  "theta_quantile": 0.95,
+  "theta_images": 1312,
+  "calibration_batches": 64,
+  "preparation_batch_size": 4,
+  "query_bank_epoch": 119,
+  "query_bank_images": 1312,
+  "feedback_batch_size": 4,
+  "feedback_hard_slots": 2,
+  "feedback_every_batches": 8,
+  "coordination_denominator_floor": 0.0001,
+  "workers": 8,
+  "threshold": 0.5,
+  "adam": {
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0,
+    "amsgrad": false
+  },
+  "augmentation": {
+    "enabled": true,
+    "horizontal_flip": true,
+    "vertical_flip": true,
+    "rotation90": true,
+    "gamma": [
+      0.9,
+      1.1
+    ],
+    "contrast": [
+      0.9,
+      1.1
+    ],
+    "brightness": [
+      -0.03,
+      0.03
+    ],
+    "noise_sigma_max": 0.005,
+    "order": "GEOMETRY_THEN_INTENSITY_IN_0_1_NO_MEAN_STD",
+    "crop": false,
+    "mixup": false,
+    "cutmix": false
+  },
+  "sampling": {}
+}
